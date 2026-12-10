@@ -1,0 +1,3 @@
+crds:
+  enabled: true
+  keep: true        # don't delete certificates if the app is ever removed
