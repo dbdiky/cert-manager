@@ -1,0 +1,35 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: n8n
+  namespace: n8n
+spec:
+  secretName: n8n-tls
+  duration: 2160h
+  renewBefore: 360h
+  issuerRef: { kind: ClusterIssuer, name: homelab-ca }
+  ipAddresses: ["192.168.86.250"]
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: headlamp
+  namespace: kube-system
+spec:
+  secretName: headlamp-tls
+  duration: 2160h
+  renewBefore: 360h
+  issuerRef: { kind: ClusterIssuer, name: homelab-ca }
+  ipAddresses: ["192.168.86.248"]       # Headlamp's new IP
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: adguard
+  namespace: adguard
+spec:
+  secretName: adguard-tls
+  duration: 2160h
+  renewBefore: 360h
+  issuerRef: { kind: ClusterIssuer, name: homelab-ca }
+  ipAddresses: ["192.168.86.254"]
