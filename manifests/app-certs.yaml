@@ -33,3 +33,29 @@ spec:
   renewBefore: 360h
   issuerRef: { kind: ClusterIssuer, name: homelab-ca }
   ipAddresses: ["192.168.86.254"]
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: nextcloud
+  namespace: nextcloud
+spec:
+  secretName: nextcloud-tls
+  duration: 2160h
+  renewBefore: 360h
+  issuerRef: { kind: ClusterIssuer, name: homelab-ca }
+  ipAddresses: ["192.168.86.247"]
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: plex
+  namespace: plex
+spec:
+  secretName: plex-tls
+  duration: 2160h
+  renewBefore: 360h
+  issuerRef: { kind: ClusterIssuer, name: homelab-ca }
+  ipAddresses: ["192.168.86.253"]
